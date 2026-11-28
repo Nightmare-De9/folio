@@ -1,0 +1,6 @@
+{
+  "name": "FOLIO",
+  "description": "Swiss editorial digital notebook, handwriting studio, PDF workspace, and connected knowledge archive.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": []
+}

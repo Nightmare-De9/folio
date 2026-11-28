@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --folio-bg: #f6f5f2;
+    --folio-desk: #eceae4;
+    --folio-surface: #ffffff;
+    --folio-surface-alt: #f9f8f6;
+    --folio-border: rgba(20, 20, 18, 0.09);
+    --folio-border-strong: rgba(20, 20, 18, 0.16);
+    --folio-ink: #141412;
+    --folio-ink-muted: #5c5b57;
+    --folio-ink-subtle: #888680;
+    --folio-accent: #1e3a8a;
+    --folio-accent-contrast: #ffffff;
+    --folio-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --folio-font-serif: 'Fraunces', Georgia, serif;
+    --folio-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .theme-neutral {
+    --folio-bg: #f4efe6;
+    --folio-desk: #e8e0d2;
+    --folio-surface: #fbf8f2;
+    --folio-surface-alt: #f2ece1;
+    --folio-border: rgba(41, 37, 36, 0.11);
+    --folio-border-strong: rgba(41, 37, 36, 0.2);
+    --folio-ink: #1c1917;
+    --folio-ink-muted: #57534e;
+    --folio-ink-subtle: #78716c;
+  }
+
+  .dark {
+    --folio-bg: #0c0d10;
+    --folio-desk: #07080a;
+    --folio-surface: #13151a;
+    --folio-surface-alt: #1a1d24;
+    --folio-border: rgba(255, 255, 255, 0.085);
+    --folio-border-strong: rgba(255, 255, 255, 0.16);
+    --folio-ink: #f4f2ec;
+    --folio-ink-muted: #a6a39a;
+    --folio-ink-subtle: #6e6c65;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--folio-bg);
+    color: var(--folio-ink);
+    font-family: var(--folio-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-editorial {
+    font-family: var(--folio-font-serif);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--folio-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Cinematic studio desk lighting */
+.folio-cinema-desk {
+  background-color: var(--folio-desk);
+  background-image:
+    radial-gradient(ellipse 75% 58% at 50% 24%, rgba(255, 255, 255, 0.28), transparent 70%),
+    radial-gradient(circle at 50% 100%, rgba(15, 23, 42, 0.06), transparent 65%);
+}
+
+.dark .folio-cinema-desk {
+  background-color: #060709;
+  background-image:
+    radial-gradient(ellipse 68% 55% at 50% 22%, rgba(30, 58, 138, 0.16), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 50% 50%, rgba(255, 255, 255, 0.035), transparent 72%);
+}
+
+.folio-sheet-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 14px 38px rgba(0, 0, 0, 0.12),
+    0 32px 72px rgba(0, 0, 0, 0.08);
+}
+
+.dark .folio-sheet-shadow {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 24px 64px rgba(0, 0, 0, 0.7),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Rich Document Editor Prose Styles */
+.folio-doc-editor {
+  outline: none;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.folio-doc-editor:empty::before {
+  content: attr(data-placeholder);
+  color: rgba(113, 113, 122, 0.55);
+  pointer-events: none;
+}
+.folio-dark-paper .folio-doc-editor:empty::before {
+  color: rgba(243, 242, 238, 0.42);
+}
+.folio-doc-editor h1 {
+  font-size: 1.95em;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-top: 0.4em;
+  margin-bottom: 0.35em;
+  letter-spacing: -0.02em;
+}
+.folio-doc-editor h2 {
+  font-size: 1.48em;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 0.65em;
+  margin-bottom: 0.3em;
+}
+.folio-doc-editor h3 {
+  font-size: 1.2em;
+  line-height: 1.32;
+  font-weight: 600;
+  margin-top: 0.55em;
+  margin-bottom: 0.25em;
+}
+.folio-doc-editor p {
+  margin-top: 0;
+  margin-bottom: 0.55em;
+}
+.folio-baseline-locked p,
+.folio-baseline-locked div,
+.folio-baseline-locked li {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  line-height: var(--folio-baseline-pitch, 32px) !important;
+}
+.folio-baseline-locked h1 {
+  font-size: 1.65em;
+  line-height: calc(var(--folio-baseline-pitch, 32px) * 1.5) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.folio-baseline-locked h2 {
+  font-size: 1.3em;
+  line-height: var(--folio-baseline-pitch, 32px) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.folio-baseline-locked h3 {
+  font-size: 1.12em;
+  line-height: var(--folio-baseline-pitch, 32px) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.folio-doc-editor ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+.folio-doc-editor ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+.folio-doc-editor blockquote {
+  border-top: 1px solid rgba(20, 20, 18, 0.14);
+  border-bottom: 1px solid rgba(20, 20, 18, 0.14);
+  padding: 0.65em 0.75em;
+  margin: 0.85em 0;
+  font-style: italic;
+  opacity: 0.9;
+  background: rgba(20, 20, 18, 0.025);
+}
+.folio-dark-paper .folio-doc-editor blockquote {
+  border-top-color: rgba(255, 255, 255, 0.18);
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+.folio-doc-editor code {
+  font-family: var(--folio-font-mono);
+  font-size: 0.88em;
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  background: rgba(20, 20, 18, 0.07);
+}
+.folio-dark-paper .folio-doc-editor code {
+  background: rgba(255, 255, 255, 0.12);
+  color: #F3F2EE;
+}
+.folio-doc-editor hr {
+  border: 0;
+  border-top: 1px solid rgba(20, 20, 18, 0.15);
+  margin: 1.1em 0;
+}
+.folio-dark-paper .folio-doc-editor hr {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+.folio-doc-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.65em 0;
+  font-size: 0.9em;
+}
+.folio-doc-editor th,
+.folio-doc-editor td {
+  border: 1px solid rgba(20, 20, 18, 0.18);
+  padding: 0.35em 0.6em;
+  text-align: left;
+  vertical-align: top;
+}
+.folio-doc-editor th {
+  background: rgba(20, 20, 18, 0.05);
+  font-weight: 600;
+}
+.folio-dark-paper .folio-doc-editor th,
+.folio-dark-paper .folio-doc-editor td {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.folio-dark-paper .folio-doc-editor th {
+  background: rgba(255, 255, 255, 0.08);
+}
+.folio-doc-editor img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 0.5em 0;
+  border: 1px solid rgba(20, 20, 18, 0.12);
+}
+.folio-doc-editor a {
+  color: #1e3a8a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.folio-dark-paper .folio-doc-editor a {
+  color: #93c5fd;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--folio-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--folio-ink-subtle);
+}
+
+/* Canvas touch behavior for stylus handwriting */
+.canvas-writing-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
